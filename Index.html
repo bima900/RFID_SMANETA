@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard Parkir Sekolah</title>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+</head>
+
+<body>
+
+<h1>Dashboard Parkir Sekolah</h1>
+
+<h2>Jumlah Kendaraan</h2>
+<h3 id="jumlah">0</h3>
+
+<h2>Kendaraan di Parkiran</h2>
+
+<table border="1">
+<thead>
+<tr>
+<th>Nama</th>
+<th>Kelas</th>
+<th>Plat</th>
+<th>Jam Masuk</th>
+</tr>
+</thead>
+
+<tbody id="parkirList"></tbody>
+
+</table>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAJjNPeAnbQGXWuTbTF_8vKNKE5uJEz0sM",
+  databaseURL: "https://parkir-smaneta-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+const jumlahText = document.getElementById("jumlah");
+const parkirList = document.getElementById("parkirList");
+
+db.ref("statistik/jumlah_kendaraan").on("value", (snapshot) => {
+  jumlahText.innerText = snapshot.val();
+});
+
+db.ref("kendaraan_masuk").on("value", (snapshot) => {
+
+  parkirList.innerHTML = "";
+
+  snapshot.forEach((child) => {
+
+    const data = child.val();
+
+    parkirList.innerHTML += `
+    <tr>
+    <td>${data.nama}</td>
+    <td>${data.kelas}</td>
+    <td>${data.plat}</td>
+    <td>${data.waktu}</td>
+    </tr>
+    `;
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
